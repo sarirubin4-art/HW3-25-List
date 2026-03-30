@@ -1,0 +1,41 @@
+﻿@using HW2_25_List.Data
+@model PeopleViewModel
+<div class="row">
+	<div class="col-md-12">
+		@if (Model.Message!=null&&Model.Message!="")
+		{
+			<div class="alert alert-success alert-dismissible fade show" role="alert">
+				@Model.Message
+				<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+			</div>
+		}
+	</div>
+	<div class="col-md-12">
+		<a href="/home/addpeople" class="btn btn-success">Add People</a>
+		<form method="post" action="/home/deleteselected">
+			<table class="table table-hover table-bordered">
+				<tr>
+					<th style="width:10%">
+						<button class="btn btn-danger">Delete Selected</button>
+					</th>
+					<th>First Name</th>
+					<th>Last Name</th>
+					<th>Age</th>
+				</tr>
+				@foreach (Person person in Model.People)
+				{
+					<tr>
+						<td>
+							<input type="checkbox" name="ids[]" value="@person.Id" />
+						</td>
+						<td>@person.FirstName</td>
+						<td>@person.LastName</td>
+						<td>@person.Age</td>
+
+					</tr>
+				}
+			</table>
+		</form>
+	</div>
+</div>
+
